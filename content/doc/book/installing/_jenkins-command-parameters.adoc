@@ -97,7 +97,7 @@ Java properties are set from the command line that started Jenkins.
 Property assignments use the form `-DsomeName=someValue` to assign the value `someValue` to the property named `someName`.
 For example, to assign the value `true` to a property `testName`, the command line argument would be `-DtestName=true`.
 
-Refer to the detailed list of link:/doc/book/managing/system-properties/#Featurescontrolledbysystemproperties-PropertiesinJenkinsCore[Jenkins properties] for more information.
+Refer to the detailed list of link:/doc/book/managing/system-properties/#properties-in-jenkins-core[Jenkins properties] for more information.
 
 == Configuring HTTP
 
@@ -112,6 +112,10 @@ If you're setting up Jenkins using the built-in Winstone server and want to use 
 --httpsKeyStore=path/to/keystore \
 --httpsKeyStorePassword=keystorePassword
 ----
+
+The keystore can be in PKCS12 (`.p12` or `.pfx`) or JKS format.
+Other keystore types can be used with `--httpsKeyStoreType`, such as `--httpsKeyStoreType=JCEKS`.
+This option requires Jenkins 2.542 or Jenkins 2.541.1 and newer.
 
 === Using HTTP/2
 

@@ -30,8 +30,8 @@ For example, the addition might look like:
   <dependencies>
     <dependency>
       <groupId>io.jenkins.tools.bom</groupId>
-      <artifactId>bom-2.516.x</artifactId>
-      <version>6055.v35edb_dc8d0f9</version>
+      <artifactId>bom-2.555.x</artifactId>
+      <version>7499.v83b_a_de8d2a_25</version>
       <scope>import</scope>
       <type>pom</type>
     </dependency>

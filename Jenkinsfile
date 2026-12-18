@@ -30,14 +30,6 @@ node('docker&&linux') {
 
     stage('Checkout source') {
         /*
-        * For a standalone workflow script, we would use the `git` step
-        *
-        *
-        * git url: 'git://github.com/jenkinsci/jenkins.io',
-        *     branch: 'master'
-        */
-
-        /*
         * Represents the SCM configuration in a "Workflow from SCM" project build. Use checkout
         * scm to check out sources matching Jenkinsfile with the SCM details from
         * the build that is executing this Jenkinsfile.
@@ -103,10 +95,21 @@ node('docker&&linux') {
             ]) {
                 // Purge cache for pages which usually requires some time before being updated
                 sh '''
-                curl --silent --location --request PURGE --header "Fastly-Key: ${FASTLY_API_TOKEN}" https://www.jenkins.io/css/jenkins.css
-                curl --silent --location --request PURGE --header "Fastly-Key: ${FASTLY_API_TOKEN}" https://www.jenkins.io/stylesheets/styles.css
+                pages_to_purge=(
+                    'https://www.jenkins.io/css/jenkins.css'
+                    'https://www.jenkins.io/stylesheets/styles.css'
+                    'https://www.jenkins.io/changelog-stable'
+                    'https://www.jenkins.io/changelog'
+                )
+
+                for page in "${pages_to_purge[@]}"; do
+                    curl --silent --location --request PURGE --header "Fastly-Key: ${FASTLY_API_TOKEN}" "${page}"
+                done
                 '''
             }
+        }
+        stage ('Publish build report') {
+            publishBuildStatusReport()
         }
     }
 }

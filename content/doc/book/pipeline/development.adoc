@@ -120,14 +120,10 @@ ssh -p 8675 localhost declarative-linter < ./Jenkinsfile
 Jenkinsfile successfully validated.
 ----
 
-== Blue Ocean Editor
+== Pipeline Graph View
 
-The <<../blueocean/pipeline-editor#, Blue Ocean Pipeline Editor>> provides a link:https://en.wikipedia.org/wiki/WYSIWYG[WYSIWYG] way to create Declarative Pipelines.
-The editor offers a structural view of all the stages, parallel branches, and steps in a Pipeline.
-The editor validates Pipeline changes as they are made, eliminating many errors before they are even committed.  
-Behind the scenes it still generates Declarative Pipeline code.
-
-include::doc/book/blueocean/_blue-ocean-status.adoc[]
+The link:https://plugins.jenkins.io/pipeline-graph-view/[Pipeline Graph View plugin] provides a modern, detailed structural view of all the stages, parallel branches, and steps in a Pipeline.
+It is an invaluable visualization tool during development to ensure that your Pipeline's structure is correct and to monitor its execution step-by-step.
 
 [[replay]]
 == "Replay" Pipeline Runs with Modifications
@@ -241,6 +237,47 @@ a secure channel (SSH).  You can install it directly from the Sublime Text packa
 
 * link:https://github.com/june07/sublime-Jenkinsfile[https://github.com/june07/sublime-Jenkinsfile]
 * link:https://packagecontrol.io/packages/Jenkinsfile[https://packagecontrol.io/packages/Jenkinsfile]
+
+[[pre-commit]]
+== Pre-commit Hooks
+
+Pre-commit hooks allow you to automatically validate Jenkinsfiles before they are committed to version control, helping to catch syntax errors early in the development workflow.
+
+=== jenkins-lint
+
+link:https://github.com/jenkinsci/jenkins-lint[jenkins-lint] checks Jenkinsfiles offline for Groovy syntax errors, invalid Declarative Pipeline structure, and security problems such as secrets interpolated into shell steps.
+It runs as a pre-commit hook or from the command line, and does not need a Jenkins controller.
+
+To use the hook, add the following to your `.pre-commit-config.yaml`:
+
+[source,yaml]
+----
+repos:
+  - repo: https://github.com/jenkinsci/jenkins-lint
+    rev: v2.2.1  # use the latest release
+    hooks:
+      - id: jenkins-lint
+----
+
+To check every Jenkinsfile in the current directory from the command line:
+
+[source,bash]
+----
+pip install jenkins-lint
+jenkins-lint .
+----
+
+The offline check does not know which plugins are installed on your controller.
+To also validate step names, step parameters and tools, pass `--remote` with the URL of your controller.
+If it requires authentication, set `JENKINS_USER` to your Jenkins username and `JENKINS_TOKEN` to your API token:
+
+[source,bash]
+----
+jenkins-lint --remote https://jenkins.example.com .
+----
+
+See the link:https://jenkinsci.github.io/jenkins-lint/[documentation] for all rules and options.
+If you use `jenkinsfilelint`, the previous name of this tool, see the link:https://jenkinsci.github.io/jenkins-lint/migrating/[migration guide].
 
 [[unit-test]]
 == Pipeline Unit Testing Framework
